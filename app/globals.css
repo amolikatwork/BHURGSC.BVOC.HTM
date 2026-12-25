@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #fafaf8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f2ee;
+  --color-ink: #111827;
+  --color-ink-secondary: #374151;
+  --color-ink-muted: #6b7280;
+  --color-line: #e5e3dc;
+  --color-line-strong: #cfccc2;
+  --color-royal: #1e3a8a;
+  --color-royal-hover: #172554;
+  --color-royal-soft: #eff4ff;
+  --color-gold: #a16207;
+  --color-gold-soft: #fef8ec;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Academic editorial utility rules */
+.container-portal {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-portal {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+/* Notice ticker marquee */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.ticker-wrapper:hover .ticker-track,
+.ticker-wrapper:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Subtle selection color */
+::selection {
+  background-color: #dbeafe;
+  color: #172554;
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid var(--color-royal);
+  outline-offset: 2px;
+}
+
+/* Print optimization for newsletter reader */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
